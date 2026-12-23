@@ -998,7 +998,7 @@
       </Text>
       <Text Id="TEXT_INTERRUPTIONS" Alignment="Left" TypographyId="Poppins_Medium_18">
         <Translation Language="GB">Interruptions: %u</Translation>
-        <Translation Language="DE">Unterbrechungen: %u</Translation>
+        <Translation Language="DE">Unterbrochen: %u</Translation>
       </Text>
       <Text Id="TEXT_COMPASS_UC" Alignment="Left" TypographyId="Poppins_Regular_18">
         <Translation Language="GB">COMPASS</Translation>

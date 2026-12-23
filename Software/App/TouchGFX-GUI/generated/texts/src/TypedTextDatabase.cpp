@@ -26,7 +26,7 @@ extern touchgfx::GeneratedFont& getFont_Poppins_LightItalic_18_2bpp();
 extern touchgfx::GeneratedFont& getFont_Poppins_Light_60_2bpp();
 extern touchgfx::GeneratedFont& getFont_Montserrat_SemiBold_18_2bpp();
 extern touchgfx::GeneratedFont& getFont_Montserrat_Italic_18_2bpp();
-extern touchgfx::GeneratedFont& getFont_MSPACETIM_Silkscreen_v3_12_2bpp();
+extern touchgfx::GeneratedFont& getFont_MSPACETIM_Silkscreen_Fine_12_2bpp();
 extern touchgfx::GeneratedFont& getFont_MSPACETIM_Silkscreen_v3_16_2bpp();
 extern touchgfx::GeneratedFont& getFont_MSPACETIM_Silkscreen_v3_24_2bpp();
 extern touchgfx::GeneratedFont& getFont_MSPACETIM_Silkscreen_v3_64_2bpp();
@@ -53,7 +53,7 @@ const touchgfx::Font* touchgfx_fonts[] = {
     &(getFont_Poppins_Light_60_2bpp()),
     &(getFont_Montserrat_SemiBold_18_2bpp()),
     &(getFont_Montserrat_Italic_18_2bpp()),
-    &(getFont_MSPACETIM_Silkscreen_v3_12_2bpp()),
+    &(getFont_MSPACETIM_Silkscreen_Fine_12_2bpp()),
     &(getFont_MSPACETIM_Silkscreen_v3_16_2bpp()),
     &(getFont_MSPACETIM_Silkscreen_v3_24_2bpp()),
     &(getFont_MSPACETIM_Silkscreen_v3_64_2bpp())
@@ -603,7 +603,7 @@ void resetFont(touchgfx::FontId fontId)
         touchgfx_fonts[20] = &(getFont_Montserrat_Italic_18_2bpp());
         break;
     case 21:
-        touchgfx_fonts[21] = &(getFont_MSPACETIM_Silkscreen_v3_12_2bpp());
+        touchgfx_fonts[21] = &(getFont_MSPACETIM_Silkscreen_Fine_12_2bpp());
         break;
     case 22:
         touchgfx_fonts[22] = &(getFont_MSPACETIM_Silkscreen_v3_16_2bpp());

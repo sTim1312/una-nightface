@@ -79,7 +79,7 @@ touchgfx::Font* ApplicationFontProvider::getFont(touchgfx::FontId typography)
         // Montserrat_Italic_18_2bpp
         return const_cast<touchgfx::Font*>(TypedTextDatabase::getFonts()[20]);
     case Typography::MSPACE12:
-        // MSPACETIM_Silkscreen_v3_12_2bpp
+        // MSPACETIM_Silkscreen_Fine_12_2bpp
         return const_cast<touchgfx::Font*>(TypedTextDatabase::getFonts()[21]);
     case Typography::MSPACE16:
         // MSPACETIM_Silkscreen_v3_16_2bpp

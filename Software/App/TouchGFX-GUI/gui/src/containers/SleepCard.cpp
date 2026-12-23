@@ -4,16 +4,6 @@
 #include <gui/common/BacklightLabels.hpp>
 #include <gui/common/GuiConfig.hpp>
 
-namespace
-{
-
-uint16_t toFive(uint16_t minutes)
-{
-    return static_cast<uint16_t>((minutes + 2) / 5 * 5);
-}
-
-} // namespace
-
 SleepCard::SleepCard()
 {
     setPosition(0, 0, 240, 240);
@@ -42,13 +32,10 @@ SleepCard::SleepCard()
 
 void SleepCard::setNight(const SleepNight &night, bool twelveHour)
 {
-    const uint16_t asleep = toFive(night.asleepMin);
-    touchgfx::Unicode::snprintf(mAsleepText, kTextSize, "%d h %02d min", asleep / 60, asleep % 60);
-
-    constexpr uint16_t kDay = WatchSettingsLocal::Sleep::kMinutesPerDay;
-    Gui::Labels::formatWindow(mWindowText, kTextSize, toFive(night.startMin) % kDay,
-            toFive(night.endMin) % kDay, twelveHour);
+    const SleepNight shown = night.rounded();
+    touchgfx::Unicode::snprintf(mAsleepText, kTextSize, "%d h %02d min", shown.asleepMin / 60, shown.asleepMin % 60);
+    Gui::Labels::formatWindow(mWindowText, kTextSize, shown.startMin, shown.endMin, twelveHour);
 
     touchgfx::Unicode::snprintf(mInterruptionsText, kTextSize,
-            touchgfx::TypedText(T_TEXT_INTERRUPTIONS).getText(), static_cast<unsigned>(night.interruptions));
+            touchgfx::TypedText(T_TEXT_INTERRUPTIONS).getText(), static_cast<unsigned>(shown.interruptions));
 }

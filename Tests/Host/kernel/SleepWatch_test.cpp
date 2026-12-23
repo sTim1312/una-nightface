@@ -52,6 +52,15 @@ TEST(SleepWatch, CountsAPlainNightAcrossMidnight)
     EXPECT_EQ(b.watch.night().interruptions, 0);
 }
 
+TEST(SleepWatch, ShowsFiveMinuteStepsAndNoTwentyFourOClock)
+{
+    const SleepNight n = SleepNight {23 * 60 + 58, 6 * 60 + 51, 444, 2}.rounded();
+    EXPECT_EQ(n.startMin, 0);
+    EXPECT_EQ(n.endMin, 6 * 60 + 50);
+    EXPECT_EQ(n.asleepMin, 445);
+    EXPECT_EQ(n.interruptions, 2);
+}
+
 TEST(SleepWatch, TurningOverIsNoInterruption)
 {
     Bed b(22, 0);

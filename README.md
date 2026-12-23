@@ -44,7 +44,7 @@ Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Fällt der Luftdruc
 
 ### Schlafdauer
 
-Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Die Uhr schätzt aus Bewegung, Puls und Hautkontakt, wie lange du geschlafen hast. Etwa zehn Minuten nach dem Aufstehen zeigt sie es auf einer stillen Karte über dem Watchface: Dauer, Zeitraum und Unterbrechungen. Eine beliebige Taste schließt die Karte, nach vier Stunden verschwindet sie von selbst.
+Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Die Uhr schätzt aus Bewegung, Puls und Hautkontakt, wie lange du geschlafen hast. Etwa zehn Minuten nach dem Aufstehen zeigt sie es auf einer stillen Karte über dem Watchface: Dauer, Zeitraum und Unterbrechungen. Eine beliebige Taste schließt die Karte, nach vier Stunden verschwindet sie von selbst. Dauer und Zeitraum der letzten Nacht stehen danach in der Übersicht (Glances) direkt unter den Mitteilungen, bis zum nächsten Neustart der Uhr.
 
 - Die Werte sind eine Schätzung und auf fünf Minuten gerundet. Ruhiges Liegen, etwa bei einem Film im Bett, kann als Schlaf zählen.
 - Die Schwellen sind erste Annahmen und noch nicht an echten Nächten geprüft.
@@ -103,7 +103,7 @@ A new switch under **Settings → Sensors**, off by default. When the air pressu
 
 ### Sleep time
 
-A new switch under **Settings → Sensors**, off by default. The watch estimates how long you slept from motion, heart rate and skin contact. About ten minutes after you get up, a silent card over the watch face shows the duration, the time span and the interruptions. Any button closes the card, and it disappears by itself after four hours.
+A new switch under **Settings → Sensors**, off by default. The watch estimates how long you slept from motion, heart rate and skin contact. About ten minutes after you get up, a silent card over the watch face shows the duration, the time span and the interruptions. Any button closes the card, and it disappears by itself after four hours. After that, the duration and time span of the last night stay in the glances, right below the notifications, until the watch restarts.
 
 - The values are an estimate, rounded to five minutes. Lying still, for example with a film in bed, can count as sleep.
 - The thresholds are first guesses and have not been checked against real nights yet.

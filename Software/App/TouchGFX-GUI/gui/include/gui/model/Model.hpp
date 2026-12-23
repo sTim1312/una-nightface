@@ -253,9 +253,11 @@ public:
      *          loading then, and that takes long enough to see. Safe to draw
      *          after the apps have exited: every image in it points at the
      *          kernel's own copy of the pixels, which the list keeps alive.
+     *          While the sleep time is on, its glance comes first. That one is
+     *          the GUI's own, with no app behind it.
      * @retval  The list, or null before the first visit.
      */
-    App::GlanceListRef getLastGlanceList() const { return mLastGlanceList; }
+    App::GlanceListRef getLastGlanceList();
     bool appResume();
     void appPause();
     void appStopAll();
@@ -464,6 +466,7 @@ protected:
 
     /// See getLastGlanceList().
     App::GlanceListRef mLastGlanceList;
+    App::GlanceEntryRef makeSleepGlance();
 
     /// The day the sleep window editor edits (see setSleepEditDay).
     uint8_t mSleepEditDay = 0;
@@ -590,6 +593,7 @@ protected:
 
     FaceData mFaceData {};
     B2GEvent::SleepCard mSleepCard {};
+    SleepNight mLastNight {};           ///< For the glance; asleepMin 0 when there is none
 
     // The arbitrated error to show, NONE when there is none. Single source
     // for both the Error priority slot and what the screen renders.

@@ -18,6 +18,15 @@ struct SleepNight {
     uint16_t endMin        = 0;     ///< Woke up, minutes after local midnight
     uint16_t asleepMin     = 0;     ///< Without the interruptions
     uint16_t interruptions = 0;
+
+    /// As shown, to five minutes: the estimate is no better than that.
+    SleepNight rounded() const
+    {
+        auto toFive = [](uint16_t minutes) { return static_cast<uint16_t>((minutes + 2) / 5 * 5); };
+        constexpr uint16_t kDay = 24 * 60;
+        return {static_cast<uint16_t>(toFive(startMin) % kDay), static_cast<uint16_t>(toFive(endMin) % kDay),
+                toFive(asleepMin), interruptions};
+    }
 };
 
 // shortcut: lying still counts as sleep, so a film in bed does too. The

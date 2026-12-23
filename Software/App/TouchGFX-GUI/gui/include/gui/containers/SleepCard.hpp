@@ -15,7 +15,6 @@ class SleepCard : public touchgfx::Container
 public:
     SleepCard();
 
-    /// Rounded to five minutes: the estimate is no better than that.
     void setNight(const SleepNight &night, bool twelveHour);
 
 private:

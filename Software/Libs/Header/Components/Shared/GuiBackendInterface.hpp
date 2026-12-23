@@ -31,6 +31,7 @@
 #include "AppLaunchFailure.hpp"
 #include "HomeWidget.hpp"
 #include "FaceData.hpp"
+#include "StormWatch.hpp"
 #include "AppSurfaceInfo.hpp"
 #else // defined(SIMULATOR)
 #include "../../../../Libs/Header/Components/Shared/PhoneNotification.hpp"
@@ -47,6 +48,7 @@
 #include "../../../../Libs/Header/Components/Shared/AppLaunchFailure.hpp"
 #include "../../../../Libs/Header/Components/Shared/HomeWidget.hpp"
 #include "../../../../Libs/Header/Components/Shared/FaceData.hpp"
+#include "../../../../Libs/Header/Components/Shared/StormWatch.hpp"
 #include "../../../../Libs/Header/Components/Shared/AppSurfaceInfo.hpp"
 #include "../../../../Libs/Header/Interfaces/Components/IBuzzer.hpp"
 #include "../../../../Libs/Header/Interfaces/Components/IVibro.hpp"
@@ -582,6 +584,9 @@ struct FaceReadings {
     FaceData data;
 };
 
+/// The air pressure falls fast enough for a storm.
+struct StormAlert {};
+
 struct Error {
     SystemError error;
 };
@@ -712,6 +717,7 @@ using Data = std::variant<
         DailyHealth,
         HeartRate,
         FaceReadings,
+        StormAlert,
         AccessoryScanResult,
         AccessoryStatus,
         AccessoryConfig,

@@ -976,6 +976,14 @@
         <Translation Language="GB">Compass</Translation>
         <Translation Language="DE">Kompass</Translation>
       </Text>
+      <Text Id="TEXT_STORM_ALERT" Alignment="Left" TypographyId="Poppins_Medium_18">
+        <Translation Language="GB">Storm Alert</Translation>
+        <Translation Language="DE">Sturmwarnung</Translation>
+      </Text>
+      <Text Id="TEXT_PRESSURE_FALLING" Alignment="Left" TypographyId="Poppins_Medium_18">
+        <Translation Language="GB">Pressure falling fast</Translation>
+        <Translation Language="DE">Luftdruck fällt schnell</Translation>
+      </Text>
       <Text Id="TEXT_COMPASS_UC" Alignment="Left" TypographyId="Poppins_Regular_18">
         <Translation Language="GB">COMPASS</Translation>
         <Translation Language="DE">KOMPASS</Translation>

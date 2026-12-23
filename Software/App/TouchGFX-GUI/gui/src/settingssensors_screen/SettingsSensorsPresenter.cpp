@@ -9,6 +9,7 @@ SettingsSensorsPresenter::SettingsSensorsPresenter(SettingsSensorsView& v)
 
 void SettingsSensorsPresenter::activate()
 {
+    view.setStormAlert(model->getLocalSettings().stormAlert);
     view.showConfig(model->accessoryConfig());
     view.showScanResults(model->accessoryScanResults());
     view.setPositionId(model->getPosMenuSensors());
@@ -43,6 +44,13 @@ void SettingsSensorsPresenter::onAccessoryStatus()
 void SettingsSensorsPresenter::accessorySetMode(uint8_t mode)
 {
     model->accessorySetMode(mode);
+}
+
+void SettingsSensorsPresenter::saveStormAlert(bool on)
+{
+    WatchSettingsLocal sett = model->getLocalSettings();
+    sett.stormAlert = on;
+    model->saveLocalSettings(sett);
 }
 
 void SettingsSensorsPresenter::accessoryScanStart()

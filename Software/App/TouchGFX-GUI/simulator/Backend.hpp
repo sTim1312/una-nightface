@@ -374,6 +374,10 @@ public:
             sendToGui(B2GEvent::PhoneNotificationAdd {notification, true});
         }
 
+        if ('W' == c) {
+            sendToGui(B2GEvent::StormAlert {});
+        }
+
         if ('K' == c) {
             sendToGui(B2GEvent::PhoneNotificationRemove {0, true});
         }

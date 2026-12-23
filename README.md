@@ -33,6 +33,15 @@ Neuer Schalter unter **Optionen → Beleuchtung**. Ist er an, schaltet das Heben
 - Ohne Standort funktioniert die Geste den ganzen Tag.
 - Ab Werk ist der Schalter aus.
 
+### Sturmwarnung
+
+Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Fällt der Luftdruck innerhalb von drei Stunden um 4 hPa, meldet sich die Uhr mit einer Benachrichtigung.
+
+- Schnelle Druckänderungen durch Treppen, Fahrstuhl oder Bergfahrten werden herausgerechnet.
+- Beim Gehen pausiert die Auswertung. Auf langen Wanderungen kann die Warnung deshalb zu spät oder gar nicht kommen: Verlass dich dort nicht auf sie.
+- Im Schlafmodus und bei stummgeschalteten Meldungen kommt die Warnung lautlos.
+- Noch nicht in der Firmware des Releases `v1.9.0` enthalten, nur im Quellcode.
+
 ### Außerdem
 
 - Deutsche Menüs, umschaltbar unter **Settings → Language**
@@ -72,6 +81,15 @@ A new switch under **Settings → Backlight**. When it is on, raising your wrist
 - The buttons still turn on the light at any time.
 - Without a location, the gesture works all day.
 - The switch is off by default.
+
+### Storm alert
+
+A new switch under **Settings → Sensors**, off by default. When the air pressure falls by 4 hPa within three hours, the watch shows a notification.
+
+- Fast pressure changes from stairs, lifts or mountain roads are filtered out.
+- The evaluation pauses while you walk. On long hikes the alert can come late or not at all, so do not rely on it there.
+- In sleep mode and with alerts muted, the warning arrives silently.
+- Not yet part of the firmware in release `v1.9.0`, only in the source code.
 
 ### Also included
 

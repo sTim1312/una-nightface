@@ -635,6 +635,7 @@ protected:
     void onDataEvent(const B2GEvent::DailyHealth &evt);
     void onDataEvent(const B2GEvent::HeartRate &evt);
     void onDataEvent(const B2GEvent::FaceReadings &evt);
+    void onDataEvent(const B2GEvent::StormAlert &evt);
 
     void onDataEvent(const B2GEvent::Error &evt);
 

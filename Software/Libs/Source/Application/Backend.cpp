@@ -557,6 +557,13 @@ void Backend::sendFaceReadings()
     mDaylight = FaceMath::isDaylight(face.sunriseMin, face.sunsetMin, local.tm_hour * 60 + local.tm_min);
 
     sendEventToGui(B2GEvent::FaceReadings {face});
+
+    if (!Settings::LocalManager::GetInstance().getSettings().stormAlert) {
+        mStormWatch = {};
+    } else if (mStormWatch.update(pa / 100.0f, day.steps)) {
+        LOG_INFO("Storm alert\n");
+        sendEventToGui(B2GEvent::StormAlert {});
+    }
 }
 
 void Backend::bleMonitorTimCallback(void *arg)
@@ -864,7 +871,8 @@ void Backend::guiHandler(const G2BEvent::PhoneNotificationPositiveAction &evt)
 void Backend::guiHandler(const G2BEvent::PhoneNotificationNegativeAction &evt)
 {
     LOG_DEBUG("PhoneNotificationNegativeAction\n");
-    if (pBleNotificationService) {
+    // The storm warning is the watch's own; the phone knows nothing of it.
+    if (pBleNotificationService && evt.notification->getUid() != StormWatch::kNotificationUid) {
         pBleNotificationService->negativeAction(evt.notification);
     }
 }

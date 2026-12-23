@@ -135,6 +135,24 @@ TEST_F(SettingsLocalTimeZone, NightOnlySurvivesARestartAndIsOffWhenMissing)
     EXPECT_FALSE(manager().getSettings().backlight.nightOnly);
 }
 
+TEST_F(SettingsLocalTimeZone, StormAlertSurvivesARestartAndIsOffWhenMissing)
+{
+    WatchSettingsLocal s = manager().getSettings();
+    s.stormAlert = true;
+    ASSERT_TRUE(manager().saveSettings(s));
+
+    const std::string saved = file();
+    manager().setDefault();
+    file() = saved;
+    ASSERT_TRUE(manager().load());
+    EXPECT_TRUE(manager().getSettings().stormAlert);
+
+    manager().setDefault();
+    file() = R"({"version":8})";
+    ASSERT_TRUE(manager().load());
+    EXPECT_FALSE(manager().getSettings().stormAlert);
+}
+
 TEST_F(SettingsLocalTimeZone, UnknownOrMissingLanguageIsEnglish)
 {
     for (const char *json : {R"({"version":7})", R"({"version":8,"language":99})"}) {

@@ -4,6 +4,7 @@
 #include <gui/topmenu_screen/TopMenuOrder.hpp>
 #include <texts/TextKeysAndLanguages.hpp>
 #include <touchgfx/Texts.hpp>
+#include <touchgfx/TypedText.hpp>
 #include <algorithm>
 
 #if !defined(SIMULATOR)
@@ -1992,6 +1993,24 @@ void Model::onDataEvent(const B2GEvent::FaceReadings &evt)
         mFaceData = evt.data;
         modelListener->onFaceData(mFaceData);
     }
+}
+
+void Model::onDataEvent(const B2GEvent::StormAlert &evt)
+{
+    (void) evt;
+
+    auto utf8 = [](TypedTextId id) {
+        char text[64] {};
+        touchgfx::Unicode::toUTF8(touchgfx::TypedText(id).getText(), reinterpret_cast<uint8_t *>(text), sizeof(text));
+        return std::string(text);
+    };
+
+    // An earlier warning would swallow this one, being the same notification.
+    onDataEvent(B2GEvent::PhoneNotificationRemove {StormWatch::kNotificationUid, false});
+    onDataEvent(B2GEvent::PhoneNotificationAdd {std::make_shared<PhoneNotification>(
+            getTimeMs(), PhoneNotification::Platform::IOS, StormWatch::kNotificationUid,
+            PhoneNotification::Category::UNSPECIFIED, getDateTime(),
+            utf8(T_TEXT_STORM_ALERT).c_str(), "", utf8(T_TEXT_PRESSURE_FALLING).c_str(), "", "", ""), true});
 }
 
 void Model::onDataEvent(const B2GEvent::Error &evt)

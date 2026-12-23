@@ -220,6 +220,10 @@ private:
 
     /// The sun is up, for lift-to-wake's Night Only. Worked out every minute.
     bool mDaylight = false;
+
+    /// Fed once a minute while the storm alert is on.
+    StormWatch mStormWatch;
+
     std::atomic<float> mSeaLevelPa { NAN };
     static constexpr float skFaceSensorPeriodMs = 60.0f * 1000.0f;
 

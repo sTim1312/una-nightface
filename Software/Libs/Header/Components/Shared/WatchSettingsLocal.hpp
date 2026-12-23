@@ -277,6 +277,9 @@ struct WatchSettingsLocal {
     /// data, log streaming). Switched on the watch, in Settings > Device.
     bool developerMode = false;
 
+    /// Warn when the air pressure falls fast. See StormWatch.hpp.
+    bool stormAlert = false;
+
     // Version 6 added vibro.level.
 
     // Added in version 8
@@ -300,6 +303,7 @@ struct WatchSettingsLocal {
                 backlight == other.backlight &&
                 sleep == other.sleep &&
                 developerMode == other.developerMode &&
+                stormAlert == other.stormAlert &&
                 language == other.language);
     }
 

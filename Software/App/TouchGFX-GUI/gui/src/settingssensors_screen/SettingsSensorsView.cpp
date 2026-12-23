@@ -110,6 +110,17 @@ uint16_t SettingsSensorsView::getSensorsRow()
     return (mMode == Mode::Sensors) ? menu.getSelectedItem() : 0;
 }
 
+void SettingsSensorsView::setStormAlert(bool on)
+{
+    mStormAlert = on;
+    const TypedTextId tip = on ? T_TEXT_ON : T_TEXT_OFF;
+    MenuItemSelected *pS = menu.getSelectedItem(3);
+    pS->configTip(T_TEXT_STORM_ALERT, tip);
+    pS->setMsgTypedTextId(T_TMP_SEMIBOLD_25);      // "Sturmwarnung" is too wide for the usual 30
+    menu.getNotSelectedItem(3)->configTip(T_TEXT_STORM_ALERT, tip);
+    menu.invalidate();
+}
+
 void SettingsSensorsView::showConfig(const B2GEvent::AccessoryConfig& cfg)
 {
     mConfig = cfg;
@@ -274,9 +285,9 @@ void SettingsSensorsView::rebuild()
     switch (mMode) {
     case Mode::Sensors: {
         // [0] External HR mode (Off / External & Wrist / External Only),
-        // [1] Devices (saved-strap count), [2] Compass.
+        // [1] Devices (saved-strap count), [2] Compass, [3] Storm Alert.
         // The compass row is not gated: a unit without one is a fault.
-        menu.setNumberOfItems(3);
+        menu.setNumberOfItems(4);
 
         touchgfx::Unicode::UnicodeChar modeTip[24];
         touchgfx::Unicode::strncpy(modeTip, touchgfx::TypedText(modeLabel(mConfig.mode)).getText(), 24);
@@ -291,6 +302,8 @@ void SettingsSensorsView::rebuild()
         // No value on this row: it opens a screen.
         menu.getSelectedItem(2)->config(T_TEXT_COMPASS);
         menu.getNotSelectedItem(2)->config(T_TEXT_COMPASS);
+
+        setStormAlert(mStormAlert);
         break;
     }
     case Mode::Devices: {
@@ -375,6 +388,9 @@ void SettingsSensorsView::handleKeyEvent(uint8_t key)
                         static_cast<uint8_t>((mConfig.mode + 1) % 3));
             } else if (id == 1) {
                 setMode(Mode::Devices);
+            } else if (id == 3) {
+                setStormAlert(!mStormAlert);
+                presenter->saveStormAlert(mStormAlert);
             } else {
                 application().gotoSettingsCompassScreenNoTransition();
             }

@@ -12,6 +12,7 @@
  *   "gpsPwrMode":0,
  *   "developerMode":false,
  *   "stormAlert":false,
+ *   "sleepTime":false,
  *   "language":0,
  *   "sound":{
  *     "buttons":false,
@@ -193,6 +194,7 @@ bool LocalManager::parse(const char*         buff,
     // Version 5. Absent in older files, which leaves it off.
     r.get("developerMode", settings.developerMode);
     r.get("stormAlert", settings.stormAlert);
+    r.get("sleepTime", settings.sleepTime);
 
     // Version 8. Absent in older files, which leaves it English.
     uint8_t language = 0;
@@ -260,6 +262,7 @@ size_t LocalManager::create(const WatchSettingsLocal& settings,
     w.add("gpsPwrMode", static_cast<uint8_t>(settings.gpsPowerMode));
     w.add("developerMode", settings.developerMode);
     w.add("stormAlert", settings.stormAlert);
+    w.add("sleepTime", settings.sleepTime);
     w.add("language", static_cast<uint8_t>(settings.language));
 
     {

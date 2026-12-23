@@ -154,6 +154,7 @@ add_executable(una-host-tests
     kernel/EventRouter_test.cpp
     kernel/FaceData_test.cpp
     kernel/StormWatch_test.cpp
+    kernel/SleepWatch_test.cpp
     kernel/FaceTilt_test.cpp
     kernel/FramePacer_test.cpp
     kernel/GlanceCache_test.cpp

@@ -135,10 +135,11 @@ TEST_F(SettingsLocalTimeZone, NightOnlySurvivesARestartAndIsOffWhenMissing)
     EXPECT_FALSE(manager().getSettings().backlight.nightOnly);
 }
 
-TEST_F(SettingsLocalTimeZone, StormAlertSurvivesARestartAndIsOffWhenMissing)
+TEST_F(SettingsLocalTimeZone, StormAlertAndSleepTimeSurviveARestartAndAreOffWhenMissing)
 {
     WatchSettingsLocal s = manager().getSettings();
     s.stormAlert = true;
+    s.sleepTime = true;
     ASSERT_TRUE(manager().saveSettings(s));
 
     const std::string saved = file();
@@ -146,11 +147,13 @@ TEST_F(SettingsLocalTimeZone, StormAlertSurvivesARestartAndIsOffWhenMissing)
     file() = saved;
     ASSERT_TRUE(manager().load());
     EXPECT_TRUE(manager().getSettings().stormAlert);
+    EXPECT_TRUE(manager().getSettings().sleepTime);
 
     manager().setDefault();
     file() = R"({"version":8})";
     ASSERT_TRUE(manager().load());
     EXPECT_FALSE(manager().getSettings().stormAlert);
+    EXPECT_FALSE(manager().getSettings().sleepTime);
 }
 
 TEST_F(SettingsLocalTimeZone, UnknownOrMissingLanguageIsEnglish)

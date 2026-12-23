@@ -224,6 +224,30 @@ private:
     /// Fed once a minute while the storm alert is on.
     StormWatch mStormWatch;
 
+    /// Fed once a minute while the sleep time is on.
+    SleepWatch mSleepWatch;
+    uint32_t   mSleepMotionMs = 0;      ///< Counters as of the last minute
+    uint32_t   mSleepSteps    = 0;
+
+    /// The minutes since last noon at most, to tune SleepWatch with. Written
+    /// to one file a day at noon rather than minute by minute, which would
+    /// keep the flash busy all night.
+    struct SleepLogEntry {
+        uint8_t           motionS;
+        uint8_t           steps;
+        uint8_t           hr;
+        bool              worn;
+        SleepWatch::Phase phase;
+    };
+    static constexpr uint16_t skSleepLogSize = 16 * 60;     ///< From eight in the evening
+    static constexpr uint32_t skSleepLogKeep = 30;          ///< Files
+    std::vector<SleepLogEntry> mSleepLog;                   ///< A ring once full; no memory while off
+    uint16_t mSleepLogNext = 0;
+    bool     mSleepLogDue  = false;
+
+    void updateSleep(uint32_t steps);
+    void writeSleepLog(time_t now);
+
     std::atomic<float> mSeaLevelPa { NAN };
     static constexpr float skFaceSensorPeriodMs = 60.0f * 1000.0f;
 

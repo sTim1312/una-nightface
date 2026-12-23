@@ -32,6 +32,7 @@
 #include "HomeWidget.hpp"
 #include "FaceData.hpp"
 #include "StormWatch.hpp"
+#include "SleepWatch.hpp"
 #include "AppSurfaceInfo.hpp"
 #else // defined(SIMULATOR)
 #include "../../../../Libs/Header/Components/Shared/PhoneNotification.hpp"
@@ -49,6 +50,7 @@
 #include "../../../../Libs/Header/Components/Shared/HomeWidget.hpp"
 #include "../../../../Libs/Header/Components/Shared/FaceData.hpp"
 #include "../../../../Libs/Header/Components/Shared/StormWatch.hpp"
+#include "../../../../Libs/Header/Components/Shared/SleepWatch.hpp"
 #include "../../../../Libs/Header/Components/Shared/AppSurfaceInfo.hpp"
 #include "../../../../Libs/Header/Interfaces/Components/IBuzzer.hpp"
 #include "../../../../Libs/Header/Interfaces/Components/IVibro.hpp"
@@ -587,6 +589,12 @@ struct FaceReadings {
 /// The air pressure falls fast enough for a storm.
 struct StormAlert {};
 
+/// The morning card: the night to show, or show = false to take it away.
+struct SleepCard {
+    bool       show;
+    SleepNight night;
+};
+
 struct Error {
     SystemError error;
 };
@@ -718,6 +726,7 @@ using Data = std::variant<
         HeartRate,
         FaceReadings,
         StormAlert,
+        SleepCard,
         AccessoryScanResult,
         AccessoryStatus,
         AccessoryConfig,

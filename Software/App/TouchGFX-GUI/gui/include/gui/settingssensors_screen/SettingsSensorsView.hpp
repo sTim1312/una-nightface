@@ -29,6 +29,7 @@ public:
 
     // Pushed from the presenter (model state).
     void setStormAlert(bool on);
+    void setSleepTime(bool on);
     void showConfig(const B2GEvent::AccessoryConfig& cfg);
     void showScanResults(const std::vector<B2GEvent::AccessoryScanResult>& results);
 
@@ -54,6 +55,7 @@ private:
     Mode                                       mMode { Mode::Sensors };
     B2GEvent::AccessoryConfig                  mConfig {};
     bool                                       mStormAlert { false };
+    bool                                       mSleepTime { false };
     std::vector<B2GEvent::AccessoryScanResult> mScan;
     uint8_t                                    mDeleteIndex { 0 };  // strap pending delete
     uint16_t                                   mResultTicks { 0 };  // Deleted/Saved auto-dismiss

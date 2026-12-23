@@ -57,6 +57,7 @@
 
 #include "BleLogger.hpp"
 #include "Loggers/SystemLogger.hpp"
+#include "Loggers/CSVLogger.hpp"
 #include "SleepMode/SleepSchedule.hpp"
 #include "SDK/SensorLayer/SensorDataBatch.hpp"
 #include "SDK/SensorLayer/DataParsers/SensorDataParserPressure.hpp"
@@ -564,6 +565,106 @@ void Backend::sendFaceReadings()
         LOG_INFO("Storm alert\n");
         sendEventToGui(B2GEvent::StormAlert {});
     }
+
+    updateSleep(day.steps);
+}
+
+void Backend::updateSleep(uint32_t steps)
+{
+    const Activity::FeatureCenter &features = Instance::ActivityService::getInstance().getFeatureCenter();
+
+    const uint32_t motionMs    = features.motionMs();
+    const uint32_t motionDelta = motionMs - mSleepMotionMs;
+    const uint32_t stepsDelta  = steps >= mSleepSteps ? steps - mSleepSteps : steps;   // starts over at midnight
+    mSleepMotionMs = motionMs;
+    mSleepSteps    = steps;
+
+    if (!Settings::LocalManager::GetInstance().getSettings().sleepTime) {
+        if (!mSleepLog.empty()) {
+            std::vector<SleepLogEntry>().swap(mSleepLog);
+            mSleepLogNext = 0;
+            mSleepLogDue  = false;
+            mSleepWatch   = {};
+            sendEventToGui(B2GEvent::SleepCard {});
+        }
+        return;
+    }
+
+    const time_t now = time(nullptr);
+    std::tm local {};
+    if (!Driver::Rtc::GetInstance().isTimeSet() || localtime_r(&now, &local) == nullptr) {
+        return;
+    }
+    const uint16_t nowMin = static_cast<uint16_t>(local.tm_hour * 60 + local.tm_min);
+
+    SleepWatch::Minute minute;
+    minute.motionS = static_cast<uint8_t>(std::min<uint32_t>(motionDelta / 1000, 60));
+    minute.steps   = stepsDelta;
+    minute.hr      = features.hasRecentHr() ? static_cast<uint8_t>(std::lround(features.currentAvgHr())) : 0;
+    minute.worn    = features.isActuallyTouched();
+
+    const uint8_t restingHr =
+            Instance::DailyHealthService::getInstance().getService().getCurrentRecord().restingHeartRate;
+
+    switch (mSleepWatch.update(minute, restingHr, nowMin)) {
+    case SleepWatch::Event::WOKE_UP:
+        LOG_INFO("Slept %u min\n", static_cast<unsigned>(mSleepWatch.night().asleepMin));
+        sendEventToGui(B2GEvent::SleepCard {true, mSleepWatch.night()});
+        break;
+    case SleepWatch::Event::CARD_OVER:
+        sendEventToGui(B2GEvent::SleepCard {});
+        break;
+    case SleepWatch::Event::NONE:
+        break;
+    }
+
+    const SleepLogEntry entry {minute.motionS, static_cast<uint8_t>(std::min<uint32_t>(stepsDelta, 255)),
+                               minute.hr, minute.worn, mSleepWatch.phase()};
+    if (mSleepLog.size() < skSleepLogSize) {
+        mSleepLog.reserve(skSleepLogSize);
+        mSleepLog.push_back(entry);
+    } else {
+        mSleepLog[mSleepLogNext] = entry;
+        mSleepLogNext = (mSleepLogNext + 1) % skSleepLogSize;
+    }
+
+    // While a PC has the volume the file waits.
+    mSleepLogDue = mSleepLogDue || nowMin == 12 * 60;
+    if (mSleepLogDue && !mMsdOpen) {
+        mSleepLogDue = false;
+        writeSleepLog(now);
+    }
+}
+
+void Backend::writeSleepLog(time_t now)
+{
+    Component::CSVLogger log("Time,MotionS,Steps,HR,Worn,Phase");
+    log.setNaming(SLEEP_LOG_DIR_PATH, "sleep", Driver::System::GetDeviceIdStr());
+    log.setRetention(skSleepLogKeep);
+    if (!log.open()) {
+        LOG_ERROR("Sleep log not written\n");
+        return;
+    }
+
+    const size_t count = mSleepLog.size();
+    for (size_t i = 0; i < count; ++i) {
+        const SleepLogEntry &e = mSleepLog[(mSleepLogNext + i) % count];
+        const time_t at = now - static_cast<time_t>((count - 1 - i) * 60);
+        std::tm local {};
+        localtime_r(&at, &local);
+        char text[8];
+        strftime(text, sizeof(text), "%H:%M", &local);
+
+        log.startRecord();
+        log.append(text);
+        log.append(static_cast<uint16_t>(e.motionS));
+        log.append(static_cast<uint16_t>(e.steps));
+        log.append(static_cast<uint16_t>(e.hr));
+        log.append(e.worn);
+        log.append(static_cast<uint16_t>(e.phase));
+        log.stopRecord();
+    }
+    log.close();
 }
 
 void Backend::bleMonitorTimCallback(void *arg)

@@ -10,6 +10,7 @@ SettingsSensorsPresenter::SettingsSensorsPresenter(SettingsSensorsView& v)
 void SettingsSensorsPresenter::activate()
 {
     view.setStormAlert(model->getLocalSettings().stormAlert);
+    view.setSleepTime(model->getLocalSettings().sleepTime);
     view.showConfig(model->accessoryConfig());
     view.showScanResults(model->accessoryScanResults());
     view.setPositionId(model->getPosMenuSensors());
@@ -50,6 +51,13 @@ void SettingsSensorsPresenter::saveStormAlert(bool on)
 {
     WatchSettingsLocal sett = model->getLocalSettings();
     sett.stormAlert = on;
+    model->saveLocalSettings(sett);
+}
+
+void SettingsSensorsPresenter::saveSleepTime(bool on)
+{
+    WatchSettingsLocal sett = model->getLocalSettings();
+    sett.sleepTime = on;
     model->saveLocalSettings(sett);
 }
 

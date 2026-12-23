@@ -42,6 +42,16 @@ Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Fällt der Luftdruc
 - Im Schlafmodus und bei stummgeschalteten Meldungen kommt die Warnung lautlos.
 - Noch nicht in der Firmware des Releases `v1.9.0` enthalten, nur im Quellcode.
 
+### Schlafdauer
+
+Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Die Uhr schätzt aus Bewegung, Puls und Hautkontakt, wie lange du geschlafen hast. Etwa zehn Minuten nach dem Aufstehen zeigt sie es auf einer stillen Karte über dem Watchface: Dauer, Zeitraum und Unterbrechungen. Eine beliebige Taste schließt die Karte, nach vier Stunden verschwindet sie von selbst.
+
+- Die Werte sind eine Schätzung und auf fünf Minuten gerundet. Ruhiges Liegen, etwa bei einem Film im Bett, kann als Schlaf zählen.
+- Die Schwellen sind erste Annahmen und noch nicht an echten Nächten geprüft.
+- Eine Nacht beginnt zwischen 19 und 7 Uhr und braucht mindestens drei Stunden Schlaf. Wer tagsüber schläft, bekommt keine Karte.
+- Mittags schreibt die Uhr ein Protokoll nach `Log/Sleep/` auf ihren eigenen Speicher: pro Minute Bewegung, Schritte, Puls und Trageerkennung. Die letzten 30 Tage bleiben erhalten.
+- Noch nicht in der Firmware des Releases `v1.9.0` enthalten, nur im Quellcode.
+
 ### Außerdem
 
 - Deutsche Menüs, umschaltbar unter **Settings → Language**
@@ -89,6 +99,16 @@ A new switch under **Settings → Sensors**, off by default. When the air pressu
 - Fast pressure changes from stairs, lifts or mountain roads are filtered out.
 - The evaluation pauses while you walk. On long hikes the alert can come late or not at all, so do not rely on it there.
 - In sleep mode and with alerts muted, the warning arrives silently.
+- Not yet part of the firmware in release `v1.9.0`, only in the source code.
+
+### Sleep time
+
+A new switch under **Settings → Sensors**, off by default. The watch estimates how long you slept from motion, heart rate and skin contact. About ten minutes after you get up, a silent card over the watch face shows the duration, the time span and the interruptions. Any button closes the card, and it disappears by itself after four hours.
+
+- The values are an estimate, rounded to five minutes. Lying still, for example with a film in bed, can count as sleep.
+- The thresholds are first guesses and have not been checked against real nights yet.
+- A night starts between 7 pm and 7 am and needs at least three hours of sleep. If you sleep during the day, you get no card.
+- At noon the watch writes a log to `Log/Sleep/` on its own storage: motion, steps, heart rate and wear detection for each minute. The last 30 days are kept.
 - Not yet part of the firmware in release `v1.9.0`, only in the source code.
 
 ### Also included

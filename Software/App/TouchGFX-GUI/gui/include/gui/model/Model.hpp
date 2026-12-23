@@ -346,6 +346,10 @@ public:
     // HR
     uint32_t getHR();
     const FaceData& getFaceData() const { return mFaceData; }
+
+    /// The morning card, until the user puts it away.
+    const B2GEvent::SleepCard& getSleepCard() const { return mSleepCard; }
+    void dismissSleepCard() { mSleepCard.show = false; }
     uint32_t getAvgHR();
     uint32_t getRHR();
     uint32_t getDailyActivityTime();
@@ -585,6 +589,7 @@ protected:
     } mDailyHealth {};
 
     FaceData mFaceData {};
+    B2GEvent::SleepCard mSleepCard {};
 
     // The arbitrated error to show, NONE when there is none. Single source
     // for both the Error priority slot and what the screen renders.
@@ -636,6 +641,7 @@ protected:
     void onDataEvent(const B2GEvent::HeartRate &evt);
     void onDataEvent(const B2GEvent::FaceReadings &evt);
     void onDataEvent(const B2GEvent::StormAlert &evt);
+    void onDataEvent(const B2GEvent::SleepCard &evt);
 
     void onDataEvent(const B2GEvent::Error &evt);
 

@@ -1995,6 +1995,12 @@ void Model::onDataEvent(const B2GEvent::FaceReadings &evt)
     }
 }
 
+void Model::onDataEvent(const B2GEvent::SleepCard &evt)
+{
+    mSleepCard = evt;
+    modelListener->onSleepCard(mSleepCard);
+}
+
 void Model::onDataEvent(const B2GEvent::StormAlert &evt)
 {
     (void) evt;

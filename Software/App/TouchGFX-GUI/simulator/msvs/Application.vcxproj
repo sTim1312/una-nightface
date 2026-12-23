@@ -269,6 +269,7 @@
     <ClCompile Include="..\..\generated\gui_generated\src\containers\ClockHome2Base.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\WatchFace2.cpp"/>
     <ClCompile Include="..\..\generated\gui_generated\src\containers\WatchFace2Base.cpp"/>
+    <ClCompile Include="..\..\gui\src\containers\SleepCard.cpp"/>
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ApplicationRoot)\assets\texts\texts.xml"/>
@@ -671,6 +672,7 @@
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\containers\ClockHome2Base.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\containers\WatchFace2.hpp"/>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\containers\WatchFace2Base.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\containers\SleepCard.hpp"/>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="$(ApplicationRoot)\generated\simulator\touchgfx.rc"/>

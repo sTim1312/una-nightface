@@ -36,6 +36,9 @@ public:
     virtual void onDailyHealth(uint32_t steps, uint32_t floors, uint32_t activityMinutes) override;
     virtual void onHeartRate(uint32_t live, uint32_t avg, uint32_t rhr) override;
     virtual void onFaceData(const FaceData &data) override;
+    virtual void onSleepCard(const B2GEvent::SleepCard &card) override;
+
+    void dismissSleepCard();
 
     virtual void onHomeWidget(const HomeWidgetData &widget) override;
 

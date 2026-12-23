@@ -121,6 +121,16 @@ void SettingsSensorsView::setStormAlert(bool on)
     menu.invalidate();
 }
 
+void SettingsSensorsView::setSleepTime(bool on)
+{
+    mSleepTime = on;
+    const TypedTextId tip = on ? T_TEXT_ON : T_TEXT_OFF;
+    menu.getSelectedItem(4)->configTip(T_TEXT_SLEEP_TIME, tip);
+    menu.getSelectedItem(4)->setMsgTypedTextId(T_TMP_SEMIBOLD_25);
+    menu.getNotSelectedItem(4)->configTip(T_TEXT_SLEEP_TIME, tip);
+    menu.invalidate();
+}
+
 void SettingsSensorsView::showConfig(const B2GEvent::AccessoryConfig& cfg)
 {
     mConfig = cfg;
@@ -285,9 +295,10 @@ void SettingsSensorsView::rebuild()
     switch (mMode) {
     case Mode::Sensors: {
         // [0] External HR mode (Off / External & Wrist / External Only),
-        // [1] Devices (saved-strap count), [2] Compass, [3] Storm Alert.
+        // [1] Devices (saved-strap count), [2] Compass, [3] Storm Alert,
+        // [4] Sleep Time.
         // The compass row is not gated: a unit without one is a fault.
-        menu.setNumberOfItems(4);
+        menu.setNumberOfItems(5);
 
         touchgfx::Unicode::UnicodeChar modeTip[24];
         touchgfx::Unicode::strncpy(modeTip, touchgfx::TypedText(modeLabel(mConfig.mode)).getText(), 24);
@@ -304,6 +315,7 @@ void SettingsSensorsView::rebuild()
         menu.getNotSelectedItem(2)->config(T_TEXT_COMPASS);
 
         setStormAlert(mStormAlert);
+        setSleepTime(mSleepTime);
         break;
     }
     case Mode::Devices: {
@@ -391,6 +403,9 @@ void SettingsSensorsView::handleKeyEvent(uint8_t key)
             } else if (id == 3) {
                 setStormAlert(!mStormAlert);
                 presenter->saveStormAlert(mStormAlert);
+            } else if (id == 4) {
+                setSleepTime(!mSleepTime);
+                presenter->saveSleepTime(mSleepTime);
             } else {
                 application().gotoSettingsCompassScreenNoTransition();
             }

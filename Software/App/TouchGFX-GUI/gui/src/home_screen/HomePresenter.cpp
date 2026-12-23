@@ -60,6 +60,7 @@ void HomePresenter::activate()
     view.setBatteryLevel(model->batteryGetLevel());
     view.setHeartRate(model->getHR());
     view.setFaceData(model->getFaceData());
+    onSleepCard(model->getSleepCard());
     view.setMuteAlerts(model->getLocalSettings().alertMutedFlag);
 
     auto sett = model->getCommonSettings();
@@ -119,6 +120,17 @@ void HomePresenter::onHeartRate(uint32_t live, uint32_t avg, uint32_t rhr)
 void HomePresenter::onFaceData(const FaceData &data)
 {
     view.setFaceData(data);
+}
+
+void HomePresenter::onSleepCard(const B2GEvent::SleepCard &card)
+{
+    view.setSleepCard(card, model->getLocalSettings().clock.format == WatchSettingsLocal::Clock::FMT_12H);
+}
+
+void HomePresenter::dismissSleepCard()
+{
+    model->dismissSleepCard();
+    onSleepCard(model->getSleepCard());
 }
 
 void HomePresenter::onDailyHealth(uint32_t steps, uint32_t floors, uint32_t activityMinutes)

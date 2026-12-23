@@ -280,6 +280,9 @@ struct WatchSettingsLocal {
     /// Warn when the air pressure falls fast. See StormWatch.hpp.
     bool stormAlert = false;
 
+    /// Estimate the sleep and show it in the morning. See SleepWatch.hpp.
+    bool sleepTime = false;
+
     // Version 6 added vibro.level.
 
     // Added in version 8
@@ -304,6 +307,7 @@ struct WatchSettingsLocal {
                 sleep == other.sleep &&
                 developerMode == other.developerMode &&
                 stormAlert == other.stormAlert &&
+                sleepTime == other.sleepTime &&
                 language == other.language);
     }
 

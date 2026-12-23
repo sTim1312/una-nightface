@@ -984,6 +984,22 @@
         <Translation Language="GB">Pressure falling fast</Translation>
         <Translation Language="DE">Luftdruck fällt schnell</Translation>
       </Text>
+      <Text Id="TEXT_SLEEP_TIME" Alignment="Left" TypographyId="Poppins_Medium_18">
+        <Translation Language="GB">Sleep Time</Translation>
+        <Translation Language="DE">Schlafdauer</Translation>
+      </Text>
+      <Text Id="TEXT_GOOD_MORNING" Alignment="Center" TypographyId="Poppins_SemiBold_20">
+        <Translation Language="GB">Good Morning</Translation>
+        <Translation Language="DE">Guten Morgen</Translation>
+      </Text>
+      <Text Id="TEXT_ESTIMATED" Alignment="Center" TypographyId="Poppins_Italic_18">
+        <Translation Language="GB">estimated</Translation>
+        <Translation Language="DE">geschätzt</Translation>
+      </Text>
+      <Text Id="TEXT_INTERRUPTIONS" Alignment="Left" TypographyId="Poppins_Medium_18">
+        <Translation Language="GB">Interruptions: %u</Translation>
+        <Translation Language="DE">Unterbrechungen: %u</Translation>
+      </Text>
       <Text Id="TEXT_COMPASS_UC" Alignment="Left" TypographyId="Poppins_Regular_18">
         <Translation Language="GB">COMPASS</Translation>
         <Translation Language="DE">KOMPASS</Translation>

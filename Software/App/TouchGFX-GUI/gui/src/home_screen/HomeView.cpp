@@ -133,6 +133,16 @@ void HomeView::setBatteryLevel(uint8_t level)
     watchFace1.setBatteryLevel(level);
 }
 
+void HomeView::setHeartRate(uint32_t bpm)
+{
+    watchFace1.setHeartRate(bpm);
+}
+
+void HomeView::setFaceData(const FaceData &data)
+{
+    watchFace1.setFaceData(data);
+}
+
 void HomeView::handleTickEvent()
 {
     refreshFromSurface();

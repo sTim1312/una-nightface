@@ -151,6 +151,7 @@ public:
         TIME_FORMAT,
         DATE_ORDER,
         TIME_ZONE,
+        LANGUAGE,
     };
     void setClockPicker(ClockPicker picker) { mClockPicker = picker; }
     ClockPicker getClockPicker() const { return mClockPicker; }
@@ -344,6 +345,7 @@ public:
 
     // HR
     uint32_t getHR();
+    const FaceData& getFaceData() const { return mFaceData; }
     uint32_t getAvgHR();
     uint32_t getRHR();
     uint32_t getDailyActivityTime();
@@ -582,6 +584,8 @@ protected:
         uint32_t averageHeartRate;
     } mDailyHealth {};
 
+    FaceData mFaceData {};
+
     // The arbitrated error to show, NONE when there is none. Single source
     // for both the Error priority slot and what the screen renders.
     SystemError mErrorToShow { SystemError::NONE };
@@ -630,6 +634,7 @@ protected:
     void onDataEvent(const B2GEvent::GpsEpoSync& evt);
     void onDataEvent(const B2GEvent::DailyHealth &evt);
     void onDataEvent(const B2GEvent::HeartRate &evt);
+    void onDataEvent(const B2GEvent::FaceReadings &evt);
 
     void onDataEvent(const B2GEvent::Error &evt);
 

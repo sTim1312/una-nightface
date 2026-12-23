@@ -803,6 +803,7 @@ private:
         // Daily health
         sendToGui(B2GEvent::DailyHealth {mSteps, mFloors, mActivityMinutes, mRestingHeartRate, mAverageHeartRate});
         sendToGui(B2GEvent::HeartRate {mHeartRate});
+        sendToGui(B2GEvent::FaceReadings {mFaceData});
 
         // Final
         sendToGui(B2GEvent::Booted {});
@@ -995,6 +996,7 @@ private:
     uint32_t mRestingHeartRate = 67;
     uint32_t mAverageHeartRate = 85;
     float mHeartRate = 83.1f;
+    FaceData mFaceData {23, 1002, 187, 58, 3726, 149, 8 * 60 + 15, 15 * 60 + 55};
 
 
 

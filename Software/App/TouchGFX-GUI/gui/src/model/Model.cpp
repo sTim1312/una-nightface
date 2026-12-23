@@ -2,6 +2,8 @@
 #include <gui/model/ModelListener.hpp>
 #include <gui/common/FrontendApplication.hpp>
 #include <gui/topmenu_screen/TopMenuOrder.hpp>
+#include <texts/TextKeysAndLanguages.hpp>
+#include <touchgfx/Texts.hpp>
 #include <algorithm>
 
 #if !defined(SIMULATOR)
@@ -30,6 +32,12 @@ namespace {
  * and the icon does not draw -- so leave headroom above the worst case.
  */
 constexpr uint32_t kDynamicBitmaps = 17;
+
+/// Texts already on the screen keep the old language until it is redrawn.
+void applyLanguage(WatchSettingsLocal::Language language)
+{
+    touchgfx::Texts::setLanguage(language == WatchSettingsLocal::LANGUAGE_GERMAN ? DE : GB);
+}
 } // namespace
 
 #if defined(SIMULATOR)
@@ -116,6 +124,7 @@ void Model::tick()
     decIdleTimer();
 
     bool received = false;
+    bool isReading = false;
     B2GEvent::Data data {};
     do {
         received = mBackend.receiveGuiEvent(data);
@@ -124,7 +133,13 @@ void Model::tick()
                 this->onDataEvent(event);
             }, data);
         }
-    } while (received && !mIsBooted); // Receive all events until fully booted
+        // Readings never change the screen, so those waiting together share
+        // one frame. Anything else may, and is the last of its tick.
+        isReading = std::holds_alternative<B2GEvent::Time>(data) ||
+                    std::holds_alternative<B2GEvent::HeartRate>(data) ||
+                    std::holds_alternative<B2GEvent::DailyHealth>(data) ||
+                    std::holds_alternative<B2GEvent::FaceReadings>(data);
+    } while (received && (!mIsBooted || isReading)); // Receive all events until fully booted
 
     // After the pump, so a confirmation arriving on the expiry tick still counts
     decPendingLaunchTimer();
@@ -886,6 +901,7 @@ const WatchSettingsLocal& Model::getLocalSettings()
 void Model::saveLocalSettings(const WatchSettingsLocal &sett)
 {
     mSettings.local = sett;
+    applyLanguage(sett.language);
     mBackend.sendEventToBackend(G2BEvent::SettingsLocal {mSettings.local});
 }
 
@@ -1673,6 +1689,7 @@ void Model::onDataEvent(const B2GEvent::SettingsLocal &evt)
     LOG_DEBUG("SettingsLocal\n");
     if (mSettings.local != evt.settings) {
         mSettings.local = evt.settings;
+        applyLanguage(mSettings.local.language);
         modelListener->onLocalSettings(mSettings.local);
     }
 }
@@ -1966,6 +1983,14 @@ void Model::onDataEvent(const B2GEvent::HeartRate &evt)
     if (mDailyHealth.liveHeartRate != static_cast<uint32_t>(evt.heartRate)) {
         mDailyHealth.liveHeartRate = static_cast<uint32_t>(evt.heartRate);
         modelListener->onHeartRate(mDailyHealth.liveHeartRate, mDailyHealth.averageHeartRate, mDailyHealth.restingHeartRate);
+    }
+}
+
+void Model::onDataEvent(const B2GEvent::FaceReadings &evt)
+{
+    if (!(mFaceData == evt.data)) {
+        mFaceData = evt.data;
+        modelListener->onFaceData(mFaceData);
     }
 }
 

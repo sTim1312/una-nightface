@@ -152,6 +152,7 @@ add_executable(una-host-tests
     kernel/EpoParser_test.cpp
     kernel/ErrorArbiter_test.cpp
     kernel/EventRouter_test.cpp
+    kernel/FaceData_test.cpp
     kernel/FaceTilt_test.cpp
     kernel/FramePacer_test.cpp
     kernel/GlanceCache_test.cpp

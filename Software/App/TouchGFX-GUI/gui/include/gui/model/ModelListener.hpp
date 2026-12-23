@@ -144,6 +144,7 @@ public:
 
     virtual void onDailyHealth(uint32_t steps, uint32_t floors, uint32_t activityMinutes) { }
     virtual void onHeartRate(uint32_t live, uint32_t avg, uint32_t rhr) { }
+    virtual void onFaceData(const FaceData &data) { }
 
     virtual void onUsbState(bool portOpen, bool charging) { }
     virtual void onUsbDisconnect() { }

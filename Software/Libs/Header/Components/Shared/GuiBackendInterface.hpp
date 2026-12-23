@@ -30,6 +30,7 @@
 #include "SystemError.hpp"
 #include "AppLaunchFailure.hpp"
 #include "HomeWidget.hpp"
+#include "FaceData.hpp"
 #include "AppSurfaceInfo.hpp"
 #else // defined(SIMULATOR)
 #include "../../../../Libs/Header/Components/Shared/PhoneNotification.hpp"
@@ -45,6 +46,7 @@
 #include "../../../../Libs/Header/Components/Shared/SystemError.hpp"
 #include "../../../../Libs/Header/Components/Shared/AppLaunchFailure.hpp"
 #include "../../../../Libs/Header/Components/Shared/HomeWidget.hpp"
+#include "../../../../Libs/Header/Components/Shared/FaceData.hpp"
 #include "../../../../Libs/Header/Components/Shared/AppSurfaceInfo.hpp"
 #include "../../../../Libs/Header/Interfaces/Components/IBuzzer.hpp"
 #include "../../../../Libs/Header/Interfaces/Components/IVibro.hpp"
@@ -576,6 +578,10 @@ struct HeartRate {
     float heartRate;
 };
 
+struct FaceReadings {
+    FaceData data;
+};
+
 struct Error {
     SystemError error;
 };
@@ -705,6 +711,7 @@ using Data = std::variant<
         GpsEpoSync,
         DailyHealth,
         HeartRate,
+        FaceReadings,
         AccessoryScanResult,
         AccessoryStatus,
         AccessoryConfig,

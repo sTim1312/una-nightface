@@ -51,21 +51,21 @@ void devicesTip(const B2GEvent::AccessoryConfig& cfg,
         touchgfx::Unicode::UnicodeChar* out, uint16_t size)
 {
     if (cfg.count == 0) {
-        touchgfx::Unicode::strncpy(out, "None", size);
+        touchgfx::Unicode::strncpy(out, touchgfx::TypedText(T_TEXT_NONE).getText(), size);
     } else {
-        touchgfx::Unicode::snprintf(out, size, "%u Saved",
+        touchgfx::Unicode::snprintf(out, size, touchgfx::TypedText(T_TEXT_COUNT_SAVED).getText(),
                 static_cast<unsigned>(cfg.count));
     }
 }
 
 // Value text for the External HR row — the three source modes
 // (WatchSettingsAccessories::Mode).
-const char* modeLabel(uint8_t mode)
+TypedTextId modeLabel(uint8_t mode)
 {
     switch (mode) {
-        case 1:  return "External & Wrist";
-        case 2:  return "External Only";
-        default: return "Off";
+        case 1:  return T_TEXT_EXTERNAL_AND_WRIST;
+        case 2:  return T_TEXT_EXTERNAL_ONLY;
+        default: return T_TEXT_OFF;
     }
 }
 } // namespace
@@ -134,7 +134,11 @@ void SettingsSensorsView::showScanResults(
 void SettingsSensorsView::configName(uint16_t id, const char* name)
 {
     touchgfx::Unicode::UnicodeChar buf[24];
-    touchgfx::Unicode::strncpy(buf, (name && name[0]) ? name : "Unknown", 24);
+    if (name && name[0]) {
+        touchgfx::Unicode::strncpy(buf, name, 24);
+    } else {
+        touchgfx::Unicode::strncpy(buf, touchgfx::TypedText(T_TEXT_ERROR_TAG_UNKNOWN).getText(), 24);
+    }
     truncToWidth(buf, 24, kPillWidth, T_MENU_ITEM_S_TMP);
     menu.getSelectedItem(id)->config(buf);
     menu.getNotSelectedItem(id)->config(buf);
@@ -166,9 +170,9 @@ void SettingsSensorsView::showResult(BitmapId icon, bool confirm)
 
 void SettingsSensorsView::setSearchingText()
 {
-    char buf[16];
-    std::snprintf(buf, sizeof(buf), "Searching%.*s", static_cast<int>(mDots), "...");
-    touchgfx::Unicode::strncpy(resultTextBuffer, buf, RESULTTEXT_SIZE);
+    // The text ends in three dots; show the first mDots of them.
+    touchgfx::Unicode::strncpy(resultTextBuffer, touchgfx::TypedText(T_TEXT_SEARCHING).getText(), RESULTTEXT_SIZE);
+    resultTextBuffer[touchgfx::Unicode::strlen(resultTextBuffer) - 3 + mDots] = 0;
 }
 
 void SettingsSensorsView::showSearching()
@@ -188,9 +192,7 @@ void SettingsSensorsView::showSearching()
     resultText.invalidate();
     resultText.setTypedText(touchgfx::TypedText(T_TMP_SEMIBOLD_30_L));
     const touchgfx::Font* font = touchgfx::TypedText(T_TMP_SEMIBOLD_30).getFont();
-    const touchgfx::Unicode::UnicodeChar full[] = {
-        'S','e','a','r','c','h','i','n','g','.','.','.', 0 };
-    uint16_t w = (font != nullptr) ? font->getStringWidth(full) : 160;
+    uint16_t w = (font != nullptr) ? font->getStringWidth(touchgfx::TypedText(T_TEXT_SEARCHING).getText()) : 160;
     int16_t x = static_cast<int16_t>((kScreenWidth - w) / 2);
     // Vertically centre the 38 px-tall text box on the full 240 px screen.
     constexpr int16_t kSearchTextH = 38;
@@ -243,7 +245,7 @@ void SettingsSensorsView::setMode(Mode mode)
     case Mode::ConfirmDelete:
         // "Delete?" — red cross icon; R1 (tick) confirms, R2 (cross) cancels.
         menu.setTitle(T_TEXT_DELETE_UC);
-        touchgfx::Unicode::strncpy(resultTextBuffer, "Delete?", RESULTTEXT_SIZE);
+        touchgfx::Unicode::strncpy(resultTextBuffer, touchgfx::TypedText(T_TEXT_DELETE_QUESTION).getText(), RESULTTEXT_SIZE);
         resultSub.setVisible(false);
         showResult(BITMAP_MENUASSETS_CIRCLECROSS_ID, true);
         break;
@@ -251,7 +253,7 @@ void SettingsSensorsView::setMode(Mode mode)
         menu.setTitle(T_TEXT_DELETE_UC);
         touchgfx::Unicode::strncpy(resultTextBuffer,
                 touchgfx::TypedText(T_TEXT_DELETED).getText(), RESULTTEXT_SIZE);
-        touchgfx::Unicode::strncpy(resultSubBuffer, "Device has been deleted", RESULTSUB_SIZE);
+        touchgfx::Unicode::strncpy(resultSubBuffer, touchgfx::TypedText(T_TEXT_DEVICE_DELETED).getText(), RESULTSUB_SIZE);
         resultSub.setVisible(true);
         showResult(BITMAP_MENUASSETS_CIRCLECROSS_ID, false);
         break;
@@ -277,7 +279,7 @@ void SettingsSensorsView::rebuild()
         menu.setNumberOfItems(3);
 
         touchgfx::Unicode::UnicodeChar modeTip[24];
-        touchgfx::Unicode::strncpy(modeTip, modeLabel(mConfig.mode), 24);
+        touchgfx::Unicode::strncpy(modeTip, touchgfx::TypedText(modeLabel(mConfig.mode)).getText(), 24);
         menu.getSelectedItem(0)->configTip(T_TEXT_EXTERNAL_HR, modeTip);
         menu.getNotSelectedItem(0)->configTip(T_TEXT_EXTERNAL_HR, modeTip);
 

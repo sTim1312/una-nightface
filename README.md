@@ -1,4 +1,92 @@
-# UNA Watch kernel
+# UNA Nightface – Custom Firmware for the UNA Watch
+
+*[English version below](#english)*
+
+<p align="center"><img src="docs/watchface.png" width="300" alt="Das neue Watchface: Uhrzeit groß in der Mitte, Messwerte darüber und darunter"></p>
+
+## Deutsch
+
+Inoffizieller Fork der [UNA-Watch-Firmware](https://github.com/UNAWatch/una-kernel-public) mit einem neuen Standard-Watchface und einer Beleuchtung, die sich nach der Sonne richtet.
+
+### Neues Standard-Watchface
+
+Ersetzt das eingebaute Watchface und zeigt alles auf einen Blick, in einer eigenen Pixelschrift auf Basis von Silkscreen:
+
+- Uhrzeit und Datum
+- Sonnenaufgang und Sonnenuntergang
+- Puls und Ruhepuls
+- Temperatur, Luftdruck und Höhe
+- Gelaufene Kilometer und Kalorien (aus den Schritten geschätzt)
+- Akkustand in Prozent
+
+Unbekannte Werte erscheinen als `--`. Die Sonnenzeiten brauchen einen Standort vom Handy, Kilometer und Kalorien brauchen Körpergröße und Gewicht. Die Temperatur misst der Sensor im Gehäuse, am Handgelenk liegt sie deshalb über der Lufttemperatur.
+
+Zum Stromsparen werden die Werte gesammelt beim Minutenwechsel gezeichnet, statt das Display mehrmals pro Minute zu beschreiben.
+
+### Modus „Nur nachts“
+
+<p align="center"><img src="docs/night-only.png" width="480" alt="Der Schalter „Nur nachts“ im Beleuchtungsmenü, auf Deutsch und Englisch"></p>
+
+Neuer Schalter unter **Optionen → Beleuchtung**. Ist er an, schaltet das Heben des Arms die Beleuchtung nur zwischen Sonnenuntergang und Sonnenaufgang ein. Tagsüber ist das Display auch ohne Licht lesbar.
+
+- Die Tasten schalten das Licht weiterhin jederzeit ein.
+- Ohne Standort funktioniert die Geste den ganzen Tag.
+- Ab Werk ist der Schalter aus.
+
+### Außerdem
+
+- Deutsche Menüs, umschaltbar unter **Settings → Language**
+
+### Hinweise
+
+- Der Fork basiert auf UNAs Kernel `v1.9.0`.
+- Getestet mit den Unit-Tests und im Simulator. Der Stromverbrauch wurde nicht gemessen.
+- Installation auf eigene Gefahr. Bauen und Installieren funktionieren wie im Original, siehe [unten](#building). Dabei diesen Fork statt des Originals klonen.
+- Dieses Projekt steht in keiner Verbindung zu UNA Watch Ltd.
+
+---
+
+## English
+
+Unofficial fork of the [UNA Watch firmware](https://github.com/UNAWatch/una-kernel-public) with a new default watch face and a backlight that follows the sun.
+
+### New default watch face
+
+Replaces the built-in face and shows everything at a glance, in a custom pixel font based on Silkscreen:
+
+- Time and date
+- Sunrise and sunset
+- Heart rate and resting heart rate
+- Temperature, air pressure and altitude
+- Distance walked and calories (estimated from your steps)
+- Battery level in percent
+
+Unknown values show as `--`. The sun times need a location from the phone; distance and calories need your height and weight. The temperature comes from the sensor inside the case, so on the wrist it reads above the air temperature. The labels on the face are in German.
+
+To save power, the values are drawn together when the minute changes instead of writing to the display several times a minute.
+
+### Night Only mode
+
+A new switch under **Settings → Backlight**. When it is on, raising your wrist turns on the backlight only between sunset and sunrise. In daylight the display is readable without it.
+
+- The buttons still turn on the light at any time.
+- Without a location, the gesture works all day.
+- The switch is off by default.
+
+### Also included
+
+- German menus, selectable under **Settings → Language**
+
+### Notes
+
+- Based on UNA's kernel `v1.9.0`.
+- Tested with the unit tests and in the simulator. Power consumption has not been measured.
+- Install at your own risk. Building and installing work as in the original, see [below](#building). Clone this fork instead of the original.
+- This project is not affiliated with UNA Watch Ltd.
+
+---
+
+# Original README: UNA Watch kernel
 
 The firmware that runs on the UNA Watch. With it you can build the same kernel image that UNA Watch Ltd. releases, and install it on your watch.
 

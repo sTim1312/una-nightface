@@ -59,6 +59,8 @@
 #include "Loggers/SystemLogger.hpp"
 #include "SleepMode/SleepSchedule.hpp"
 #include "SDK/SensorLayer/SensorDataBatch.hpp"
+#include "SDK/SensorLayer/DataParsers/SensorDataParserPressure.hpp"
+#include "SDK/SensorLayer/DataParsers/SensorDataParserTemperature.hpp"
 #include "SDK/SensorLayer/DataParsers/SensorDataParserWristMotion.hpp"
 
 #include <string>
@@ -120,6 +122,8 @@ Backend::Backend()
                        RTC_BRK_REG_WATCH_ALTITUDE_CRC)
     , mSettings(Settings::AppSorting::GetInstance().getSettings())
     , mWristWake(SDK::Sensor::Type::WRIST_MOTION, this)
+    , mAmbient(SDK::Sensor::Type::AMBIENT_TEMPERATURE, this, skFaceSensorPeriodMs)
+    , mPressure(SDK::Sensor::Type::PRESSURE, this, skFaceSensorPeriodMs)
 {
 }
 
@@ -302,6 +306,10 @@ void Backend::thread()
     applySleepSchedule();
     updateLiftToWake();
 
+    if (!mAmbient.connect() || !mPressure.connect()) {
+        LOG_ERROR("No temperature or pressure for the watch face\n");
+    }
+
     // DailyHealth pulls cumulative counters from Activity through
     // IActivityDataSource and computes per-day deltas. Sink sensors
     // (HRMetrics, DailyStepCounter, DailyFloorCounter,
@@ -310,10 +318,9 @@ void Backend::thread()
     DailyHealth::Service &dhs =
         Instance::DailyHealthService::getInstance().getService();
     dhs.init();
-    dhs.attachCallback(this);
 
     // Update GUI with actual information
-    onDailyValuesChange(dhs.getCurrentRecord());
+    sendDailyHealth(dhs.getCurrentRecord());
 
 #if 0
     // Debug helper that prints the IActivityDataSource snapshot every
@@ -454,7 +461,7 @@ void Backend::applySleepSchedule()
 
 void Backend::updateLiftToWake()
 {
-    const bool want = SleepMode::liftToWake(Settings::LocalManager::GetInstance().getSettings());
+    const bool want = SleepMode::liftToWake(Settings::LocalManager::GetInstance().getSettings(), mDaylight);
     if (want == mWristWake.isConnected()) {
         return;
     }
@@ -472,14 +479,84 @@ void Backend::onSdlNewData(uint16_t                 handle,
                            uint16_t                 count,
                            uint16_t                 stride)
 {
-    if (!mWristWake.matchesDriver(handle) || count == 0) {
+    if (count == 0) {
         return;
     }
 
     SDK::Sensor::DataBatch data(base, count, stride);
+
+    if (mAmbient.matchesDriver(handle)) {
+        const SDK::SensorDataParser::Temperature t(data[data.size() - 1]);
+        if (t.isDataValid()) {
+            mAmbientDegC = t.getTemperature();
+        }
+        return;
+    }
+
+    if (mPressure.matchesDriver(handle)) {
+        const SDK::SensorDataParser::Pressure p(data[data.size() - 1]);
+        if (p.isDataValid()) {
+            mPressurePa = p.getPressure();
+            mSeaLevelPa = p.getP0();
+        }
+        return;
+    }
+
+    if (!mWristWake.matchesDriver(handle)) {
+        return;
+    }
+
     if (SDK::SensorDataParser::WristMotion(data[0]).isDataValid()) {
         ComponentFactory::GetInstance().getBacklight().on(backlightTimeoutMs());
     }
+}
+
+void Backend::sendFaceReadings()
+{
+    // 0 means no recent reading: send nothing, so the face keeps the last one.
+    const float hr = Instance::ActivityService::getInstance().getDataSource().currentAvgHr();
+    if (hr > 0.0f) {
+        sendEventToGui(B2GEvent::HeartRate {hr});
+    }
+
+    const float degC = mAmbientDegC;
+    const float pa   = mPressurePa;
+
+    FaceData face;
+    if (!std::isnan(degC)) {
+        face.degC = static_cast<int>(std::lround(degC));
+    }
+    if (!std::isnan(pa)) {
+        face.hPa       = static_cast<int>(std::lround(pa / 100.0f));
+        face.altitudeM = FaceMath::altitudeM(pa, mSeaLevelPa);
+    }
+
+    const DailyHealth::DailyRecord day =
+            Instance::DailyHealthService::getInstance().getService().getCurrentRecord();
+    sendDailyHealth(day);
+
+    const WatchSettings settings = Settings::Manager::GetInstance().getSettings();
+    if (day.restingHeartRate > 0) {
+        face.restingHr = day.restingHeartRate;
+    }
+    face.walkedM = FaceMath::walkedM(day.steps, settings.heightCm);
+    face.kcal    = FaceMath::walkKcal(face.walkedM, settings.weightKg);
+
+    // The location the phone last sent for the GPS. Registers never written
+    // read as (0, 0).
+    float lat = 0.0f, lon = 0.0f, alt = 0.0f;
+    const time_t now = time(nullptr);
+    std::tm local {};
+    if (Driver::Rtc::GetInstance().isTimeSet() && localtime_r(&now, &local) != nullptr &&
+            ComponentFactory::GetInstance().getGps().getReferenceLocation(lat, lon, alt) &&
+            !(lat == 0.0f && lon == 0.0f)) {
+        const int offsetMin = static_cast<int>((CivilTime::toSeconds(local) - static_cast<int64_t>(now)) / 60);
+        (void) FaceMath::sunTimes(lat, lon, local.tm_yday, offsetMin, face.sunriseMin, face.sunsetMin);
+    }
+
+    mDaylight = FaceMath::isDaylight(face.sunriseMin, face.sunsetMin, local.tm_hour * 60 + local.tm_min);
+
+    sendEventToGui(B2GEvent::FaceReadings {face});
 }
 
 void Backend::bleMonitorTimCallback(void *arg)
@@ -988,7 +1065,7 @@ void Backend::guiHandler(const G2BEvent::SettingsLocal &evt)
         applySleepSchedule();
     }
 
-    if (current.backlight.gesture != evt.settings.backlight.gesture) {
+    if (current.backlight != evt.settings.backlight) {
         updateLiftToWake();
     }
 
@@ -1022,6 +1099,8 @@ void Backend::guiHandler(const G2BEvent::SleepScheduleCheck &evt)
 {
     (void)evt;
     applySleepSchedule();
+    sendFaceReadings();   // this event is the once-a-minute one
+    updateLiftToWake();   // the sun may have risen or set
 }
 
 void Backend::guiHandler(const G2BEvent::UserAppIdsReq &evt)
@@ -2469,7 +2548,9 @@ void Backend::onSystemErrorCondition(SystemError code)
 
 void Backend::onBatteryLevelChanged(float level)
 {
-    sendEventToGui(B2GEvent::BatteryLevel{level});
+    // Queued without asking for a frame: the watch face takes it along at the
+    // next minute, any other screen draws steadily and has it at once.
+    (void) mGuiTxQueue.push(B2GEvent::BatteryLevel{level}, 0);
     if (pBleBatteryService) {
         pBleBatteryService->onBatteryLevelChanged(level);
     }
@@ -3309,7 +3390,7 @@ void Backend::onWidgetStop(App::Application *app)
 }
 
 // Daily Health
-void Backend::onDailyValuesChange(DailyHealth::DailyRecord record)
+void Backend::sendDailyHealth(const DailyHealth::DailyRecord &record)
 {
     B2GEvent::DailyHealth dh {};
     dh.steps            = record.steps;

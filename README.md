@@ -60,7 +60,7 @@ Neuer Schalter unter **Optionen → Sensoren**, ab Werk aus. Die Uhr schätzt au
 
 - Der Fork basiert auf UNAs Kernel `v1.9.0`.
 - Getestet mit den Unit-Tests und im Simulator. Der Stromverbrauch wurde nicht gemessen.
-- Installation auf eigene Gefahr. Bauen und Installieren funktionieren wie im Original, siehe [unten](#building). Dabei diesen Fork statt des Originals klonen.
+- Installation auf eigene Gefahr. Bauen und Installieren funktionieren wie im Original, siehe [unten](#building). Dabei den Branch `main` dieses Forks klonen: Das Tag `v1.9.0` ist UNAs Original ohne die Änderungen.
 - Dieses Projekt steht in keiner Verbindung zu UNA Watch Ltd.
 
 ---
@@ -119,7 +119,7 @@ A new switch under **Settings → Sensors**, off by default. The watch estimates
 
 - Based on UNA's kernel `v1.9.0`.
 - Tested with the unit tests and in the simulator. Power consumption has not been measured.
-- Install at your own risk. Building and installing work as in the original, see [below](#building). Clone this fork instead of the original.
+- Install at your own risk. Building and installing work as in the original, see [below](#building). Clone the `main` branch of this fork: the tag `v1.9.0` is UNA's original without the changes.
 - This project is not affiliated with UNA Watch Ltd.
 
 ---
